@@ -11,7 +11,7 @@ Portafolio de proyectos prácticos enfocados en **Inteligencia Artificial aplica
 
 | Módulo | Enfoque | Entregable de portafolio | Estado |
 | :--- | :--- | :--- | :---: |
-| **Módulo 1** | Python, manejo de datos y procesamiento de señales | Analizador de señales industriales (lazo 4–20 mA, filtrado y métricas) | En progreso |
+| **Módulo 1** | Python, manejo de datos y procesamiento de señales | Analizador de señales industriales (lazo 4–20 mA, filtrado y métricas) | Completado |
 | **Módulo 2** | Machine Learning aplicado a sensores | Predictor de fallas en equipos (mantenimiento predictivo) | Pendiente |
 | **Módulo 3** | Deep Learning | Prototipo industrial (visión artificial o series de tiempo) | Pendiente |
 | **Módulo 4** | Edge AI / TinyML | Nodo Edge AI con inferencia local sin depender de la nube | Pendiente |
