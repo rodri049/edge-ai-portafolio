@@ -1,0 +1,28 @@
+name: Python tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Instalar pytest
+        run: pip install pytest
+
+      - name: Ejecutar tests del Módulo 1
+        working-directory: modulo1
+        run: pytest -v test_lazo420.py
