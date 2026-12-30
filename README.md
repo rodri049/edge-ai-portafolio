@@ -23,7 +23,9 @@ Portafolio de proyectos prácticos enfocados en **Inteligencia Artificial aplica
 ```text
 edge-ai-portafolio/
 ├── modulo1/
-│   └── modulo1_lazo420.ipynb   # Simulación 4–20 mA, ruido, filtrado, fallas y CSV
+│   ├── modulo1_lazo420.ipynb   # Simulación 4–20 mA, ruido, filtrado, fallas y CSV
+│   ├── lazo420.py              # Módulo reutilizable: validación, escalado y diagnóstico
+│   └── test_lazo420.py         # Suite de pruebas unitarias con pytest
 └── README.md
 ```
 
@@ -31,9 +33,12 @@ edge-ai-portafolio/
 
 ## Módulo 1 — Analizador de señal industrial (4–20 mA)
 
-Notebook desarrollado en Python para simular, filtrar y analizar un lazo de corriente industrial 4–20 mA.
+Proyecto desarrollado en Python para simular, filtrar, validar y analizar un lazo de corriente industrial 4–20 mA con código modular y testeable.
 
-* **Archivo:** [`modulo1/modulo1_lazo420.ipynb`](./modulo1/modulo1_lazo420.ipynb)
+* **Archivos:**
+  * Notebook de análisis: [`modulo1/modulo1_lazo420.ipynb`](./modulo1/modulo1_lazo420.ipynb)
+  * Módulo reutilizable: [`modulo1/lazo420.py`](./modulo1/lazo420.py)
+  * Pruebas unitarias: [`modulo1/test_lazo420.py`](./modulo1/test_lazo420.py)
 * **Qué incluye:**
   * Generación de señal senoidal ideal (centrada en 12 mA, amplitud de 4 mA, 0.5 Hz, $f_s = 100\text{ Hz}$).
   * Inyección de ruido gaussiano y picos aislados (*outliers*) para simular interferencias en planta.
@@ -41,10 +46,18 @@ Notebook desarrollado en Python para simular, filtrar y analizar un lazo de corr
   * Cálculo de métricas estadísticas y de calidad: media, desviación estándar, RMS, RMSE y SNR (dB).
   * Escalado lineal de `4–20 mA` a `0–100 %` y detección básica de fallas (lazo abierto / sobrecorriente).
   * Guardado y lectura de registros desde archivos `.csv` con `pandas`.
+  * Código defensivo modularizado en `lazo420.py` (validación de tipos y rango físico con `TypeError`/`ValueError`, *type hints* y *docstrings*).
+  * Suite de pruebas automatizadas con `pytest` (`test_lazo420.py`) que verifica valores nominales, clasificación de fallas y manejo de excepciones.
 
 ### Ejecución rápida
 
 El notebook puede abrirse y ejecutarse directamente en la nube usando el botón **Open in Colab** que aparece en la vista previa del archivo en GitHub.
+
+Para correr los tests unitarios desde la carpeta `modulo1/`:
+
+```bash
+pytest -v test_lazo420.py
+```
 
 ---
 
@@ -52,4 +65,4 @@ El notebook puede abrirse y ejecutarse directamente en la nube usando el botón 
 
 * **Lenguaje:** Python 3
 * **Entorno:** Google Colab
-* **Librerías (Módulo 1):** NumPy, Matplotlib, SciPy, Pandas *(próximamente Scikit-learn y frameworks de TinyML)*
+* **Librerías (Módulo 1):** NumPy, Matplotlib, SciPy, Pandas, pytest *(próximamente Scikit-learn y frameworks de TinyML)*
